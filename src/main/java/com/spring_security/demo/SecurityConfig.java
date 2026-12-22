@@ -58,9 +58,20 @@ public class SecurityConfig {
                             .anyRequest().authenticated()
 
                 )
-
-                .formLogin(Customizer.withDefaults())
-
+                .formLogin(
+                        //Customizer.withDefaults()
+                        formLogin -> formLogin
+                                .defaultSuccessUrl("/api/orders", false) // false = prefer the saved request
+                                .failureUrl("/login?error")
+                                .permitAll()
+                )
+                .logout(logout -> logout
+                        .logoutUrl("/logout")
+                        .logoutSuccessUrl("/login?logout")
+                        .invalidateHttpSession(true)
+                        .deleteCookies("JSESSIONID")
+                        .permitAll()
+                )
                 .httpBasic(Customizer.withDefaults())
 
                 .build();
